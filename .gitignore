@@ -1,0 +1,15 @@
+node_modules
+workspaces
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/

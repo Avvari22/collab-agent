@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Team Room – voice collaboration agent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <h1>Team room</h1>
+    <div id="status" class="status" role="status" aria-live="polite">Idle</div>
+  </header>
+
+  <main class="layout">
+    <section class="side" aria-label="Team and settings">
+      <div id="seats" class="seats"></div>
+
+      <label class="field">
+        <span>Project context</span>
+        <textarea id="context" rows="4" placeholder="Example: We are building a mobile app for booking clinic appointments. Launch is in 8 weeks."></textarea>
+      </label>
+
+      <div class="field">
+        <span>Project documents</span>
+        <label id="drop" class="drop" tabindex="0">
+          <input id="file" type="file" multiple accept=".pdf,.docx,.txt,.md,.markdown,.csv,.json,.log" hidden />
+          Drop files here or click to choose<br /><small>PDF, Word, text, Markdown, CSV, JSON · up to 5 files</small>
+        </label>
+        <ul id="docs" class="docs"></ul>
+      </div>
+
+      <div class="field">
+        <span>Project files <small id="wsdir"></small></span>
+        <ul id="files" class="docs"><li class="m">Nothing built yet. Use “Build &amp; test”.</li></ul>
+      </div>
+
+      <div class="options">
+        <label class="field inline">
+          <span>Speech language</span>
+          <select id="lang">
+            <option value="en-US">English (US)</option>
+            <option value="en-IN">English (India)</option>
+            <option value="en-GB">English (UK)</option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" id="handsfree" /> Keep listening after the team answers</label>
+        <label class="check"><input type="checkbox" id="mute" /> Mute team voices (read only)</label>
+        <button id="reset" class="link" type="button">Start a new meeting</button>
+      </div>
+    </section>
+
+    <section class="meeting" aria-label="Conversation">
+      <div id="log" class="log" aria-live="polite">
+        <p class="empty">Press the microphone and speak, or type below. Try: “Team, should we ship the login redesign this sprint?”</p>
+      </div>
+
+      <form id="composer" class="composer" autocomplete="off">
+        <button id="mic" class="mic" type="button" aria-pressed="false" title="Speak (Esc interrupts the team)">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12h-2Z"/></svg>
+          <span id="micLabel">Speak</span>
+        </button>
+        <input id="input" type="text" placeholder="Or type a message to the team" aria-label="Message" />
+        <button id="send" type="submit" class="primary">Send</button>
+        <button id="build" type="button" class="ghost" title="Team writes a spec, the Developer codes it, the Tester writes and runs test cases">Build &amp; test</button>
+        <button id="stop" type="button" class="ghost" hidden>Interrupt</button>
+      </form>
+    </section>
+  </main>
+
+  <dialog id="viewer" class="viewer">
+    <header><strong id="viewerName"></strong><button id="viewerClose" type="button" class="link">Close</button></header>
+    <pre id="viewerBody"></pre>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
